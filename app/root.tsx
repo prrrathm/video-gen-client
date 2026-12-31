@@ -32,6 +32,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <Meta />
         <Links />
+        <script
+          defer
+          src="/stats/script.js"
+          data-website-id="3c23437a-285a-4788-85b0-8f79f44d318e"
+        />
+        <script
+          defer
+          src="/stats/recorder.js"
+          data-website-id="3c23437a-285a-4788-85b0-8f79f44d318e"
+        />
       </head>
       <body>
         {children}

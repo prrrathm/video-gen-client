@@ -1,0 +1,11 @@
+{
+  "regions": ["bom1"],
+  "framework": null,
+  "buildCommand": "bun run build",
+  "outputDirectory": "build/client",
+  "installCommand": "bun install",
+  "rewrites": [
+    { "source": "/stats/:path*", "destination": "https://analytics.prrrathm.com/:path*" },
+    { "source": "/((?!assets/|stats/).*)", "destination": "/index.html" }
+  ]
+}

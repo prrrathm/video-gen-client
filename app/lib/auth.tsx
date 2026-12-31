@@ -38,8 +38,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     httpClient
       .get('/auth/me')
       .then((data: unknown) => {
-        setUser(data as User);
-        localStorage.setItem(USER_KEY, JSON.stringify(data));
+        const userData = data as User;
+        setUser(userData);
+        localStorage.setItem(USER_KEY, JSON.stringify(userData));
+        if (userData?.id) window.umami?.identify(userData.id);
       })
       .catch(() => {
         httpClient.clearAccessToken();
@@ -55,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const me = await httpClient.get<User>('/auth/me');
     setUser(me);
     localStorage.setItem(USER_KEY, JSON.stringify(me));
+    if (me?.id) window.umami?.identify(me.id);
   }, []);
 
   const register = useCallback(async (email: string, username: string, password: string) => {
@@ -63,6 +66,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const me = await httpClient.get<User>('/auth/me');
     setUser(me);
     localStorage.setItem(USER_KEY, JSON.stringify(me));
+    if (me?.id) window.umami?.identify(me.id);
   }, []);
 
   const logout = useCallback(async () => {
